@@ -32,6 +32,47 @@ const { envId = 'https://comment.frc.cc/', region = '' } = Astro.props;
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
+
+  // Twikoo 动态注入的输入框没有 id/name，触发无障碍告警。
+  // 这里在渲染后补上 id / name / aria-label，不影响 Twikoo 自身逻辑。
+  function patchTwikooA11y() {
+    const root = document.getElementById('twikoo');
+    if (!root) return;
+
+    const fields = root.querySelectorAll('input.tk-input__inner, input.tk-input-image, textarea.tk-textarea__inner');
+    fields.forEach((el, i) => {
+      if (el.id && el.name) return;
+
+      const ph = (el.getAttribute('placeholder') || '').toLowerCase();
+      let key = el.name || '';
+      if (!key) {
+        if (el.tagName === 'TEXTAREA') key = 'comment';
+        else if (/搜索|search/.test(ph)) key = 'search';
+        else if (/昵称|nick|name/.test(ph)) key = 'nickname';
+        else if (/邮箱|mail/.test(ph)) key = 'email';
+        else if (/网址|网站|site|url|link/.test(ph)) key = 'website';
+        else if (el.type === 'password') key = 'secret';
+        else if (el.type === 'file') key = 'file';
+        else key = 'field' + i;
+      }
+
+      const id = 'tk-' + key;
+      if (!el.id) el.id = document.getElementById(id) ? id + '-' + i : id;
+      if (!el.name) el.name = key;
+      if (!el.getAttribute('aria-label')) {
+        el.setAttribute('aria-label', el.getAttribute('placeholder') || key);
+      }
+    });
+  }
+
+  function watchTwikooRender() {
+    const root = document.getElementById('twikoo');
+    if (!root) return;
+    const observer = new MutationObserver(() => patchTwikooA11y());
+    observer.observe(root, { childList: true, subtree: true });
+    patchTwikooA11y();
+  }
+
   async function initTwikoo() {
     try {
       const script = document.createElement('script');
@@ -47,10 +88,11 @@ const { envId = 'https://comment.frc.cc/', region = '' } = Astro.props;
         el: '#twikoo',
         lang: 'zh-CN',
         onCommentLoaded: () => {
-          console.log('Twikoo 评论加载完成');
           applyDarkMode();
+          patchTwikooA11y();
         }
       });
+      watchTwikooRender();
     } catch (error) {
       console.error('Twikoo 初始化失败:', error);
     }
