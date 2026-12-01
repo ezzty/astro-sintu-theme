@@ -16,9 +16,10 @@ import '../styles/style.css';
 <html lang="zh-Hans-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1" />
-    <meta name="renderer" content="webkit" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     
@@ -32,51 +33,43 @@ import '../styles/style.css';
     <!-- Canonical URL (文章页会覆盖) -->
     <link rel="canonical" href={`https://blog.frc.cc${Astro.url.pathname}`} />
     
-    <!-- CSS (imported for Vite bundling) -->
-    
+    <!-- 插入额外 head 内容（如文章 SEO meta / JSON-LD） -->
+    <slot name="head" />
+
     <!-- 主题初始化 - 防止暗黑模式闪白 -->
     <script is:inline>
       (function() {
         const html = document.documentElement;
-        
-        /**
-         * 设置主题
-         */
-        function setTheme(theme) {
-          if (theme === 'dark') {
-            html.setAttribute('data-theme', 'dark');
-            html.style.colorScheme = 'dark';
-          } else {
-            html.removeAttribute('data-theme');
-            html.style.colorScheme = 'light';
+        const themeColorMetas = document.querySelectorAll('meta[name="theme-color"]');
+        function setTheme(theme, persist) {
+          const dark = theme === 'dark';
+          const color = dark ? '#1a1a1a' : '#f9f9f9';
+          html.setAttribute('data-theme', dark ? 'dark' : 'light');
+          html.style.colorScheme = dark ? 'dark' : 'light';
+          themeColorMetas.forEach(function(m) { m.setAttribute('content', color); });
+          if (persist === true) {
+            try { localStorage.setItem('theme', theme); } catch (e) {}
           }
-          localStorage.setItem('theme', theme);
         }
-        
-        /**
-         * 获取当前主题
-         */
         function getTheme() {
-          return localStorage.getItem('theme') || 
-                 (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          try {
+            const saved = localStorage.getItem('theme');
+            if (saved) return saved;
+          } catch (e) {}
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
-        
-        /**
-         * 切换主题
-         */
         function toggleTheme() {
-          const current = html.getAttribute('data-theme');
-          const newTheme = current === 'dark' ? 'light' : 'dark';
-          setTheme(newTheme);
-          return newTheme;
+          const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          setTheme(next, true);
+          return next;
         }
-        
-        // 暴露到全局
         window.ThemeManager = { setTheme, getTheme, toggleTheme };
-        
-        // 自动初始化
-        const theme = getTheme();
-        setTheme(theme);
+        setTheme(getTheme());
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+          let saved = null;
+          try { saved = localStorage.getItem('theme'); } catch (err) {}
+          if (!saved) setTheme(e.matches ? 'dark' : 'light');
+        });
       })();
     </script>
     
@@ -85,6 +78,25 @@ import '../styles/style.css';
     
     <!-- RSS Feed -->
     <link rel="alternate" type="application/rss+xml" title="浮生百记 | Jin 的个人博客" href="/rss.xml" />
+
+    <!-- 零 JS 悬停预渲染（仅预渲染站内 HTML 页面，排除 RSS/Sitemap 及带扩展名静态资源） -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/rss.xml" } },
+                { "not": { "href_matches": "/sitemap*.xml" } },
+                { "not": { "href_matches": "/*.*" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <slot name="header" />
@@ -111,8 +123,5 @@ import '../styles/style.css';
         </a>
       </div>
     </footer>
-    
-    <!-- Main JS -->
-    <script src="/js/main.js" is:inline></script>
   </body>
 </html>

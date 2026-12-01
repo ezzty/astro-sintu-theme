@@ -56,7 +56,7 @@ const pageNumbers = getPageNumbers(currentPage, totalPages);
         </h1>
         <ul class="col-9 post-meta">
           <li>作者：<a href="/about">{post.author}</a></li>
-          <li>{formatDate(post.pubDate)}</li>
+          <li><time datetime={post.pubDate}>{formatDate(post.pubDate)}</time></li>
           <li>{post.wordCount}字</li>
         </ul>
         <div class="col-9 post-content">
@@ -66,12 +66,12 @@ const pageNumbers = getPageNumbers(currentPage, totalPages);
     ))}
     
     {totalPages > 1 && (
-      <nav class="pagination">
+      <nav class="pagination" aria-label="分页导航">
         <ul class="page-list">
           {/* 上一页 */}
           {currentPage > 1 && (
             <li class="page-item">
-              <a href="/" class="page-link">&laquo; 上页</a>
+              <a href={currentPage === 2 ? '/' : `/p/${currentPage - 1}`} class="page-link" aria-label="上一页">&laquo; 上页</a>
             </li>
           )}
           
@@ -81,6 +81,7 @@ const pageNumbers = getPageNumbers(currentPage, totalPages);
               <a 
                 href={page === 1 ? '/' : `/p/${page}`} 
                 class={`page-link ${page === currentPage ? 'active' : ''}`}
+                aria-current={page === currentPage ? 'page' : undefined}
               >
                 {page}
               </a>
@@ -90,7 +91,7 @@ const pageNumbers = getPageNumbers(currentPage, totalPages);
           {/* 下一页 */}
           {currentPage < totalPages && (
             <li class="page-item">
-              <a href={`/p/${currentPage + 1}`} class="page-link">下页 &raquo;</a>
+              <a href={`/p/${currentPage + 1}`} class="page-link" aria-label="下一页">下页 &raquo;</a>
             </li>
           )}
         </ul>
@@ -155,45 +156,22 @@ const pageNumbers = getPageNumbers(currentPage, totalPages);
     padding: 10px 16px;
     border-radius: 4px;
     text-decoration: none;
-    transition: all 0.2s ease;
+    background-color: var(--page-bg);
+    border: 1px solid var(--page-border);
+    color: var(--page-color);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     min-width: 40px;
     text-align: center;
   }
   
-  /* 亮色模式 */
-  .page-link {
-    background-color: #f8f8f8;
-    border: 1px solid #ddd;
-    color: #333;
-  }
-  
   .page-link:hover {
-    background-color: #e8e8e8;
-    border-color: #ccc;
+    background-color: var(--page-hover-bg);
+    border-color: var(--page-hover-border);
   }
   
   .page-link.active {
-    background-color: #007bff;
-    border-color: #007bff;
-    color: #fff;
-    font-weight: bold;
-  }
-  
-  /* 暗黑模式 */
-  html[data-theme="dark"] .page-link {
-    background-color: #303030;
-    border: 1px solid #3d3d3d;
-    color: #999;
-  }
-  
-  html[data-theme="dark"] .page-link:hover {
-    background-color: #434343;
-    border-color: #3a3a3a;
-  }
-  
-  html[data-theme="dark"] .page-link.active {
-    background-color: #505050;
-    border-color: #4e4e4e;
+    background-color: var(--page-active-bg);
+    border-color: var(--page-active-border);
     color: #fff;
     font-weight: 700;
   }

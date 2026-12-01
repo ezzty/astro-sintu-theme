@@ -10,7 +10,7 @@ interface Props {
 const { envId = 'https://comment.frc.cc/', region = '' } = Astro.props;
 ---
 
-<div class="twikoo-container" id="twikoo"></div>
+<div class="twikoo-container" id="twikoo" data-env-id={envId} data-region={region}></div>
 
 <script is:inline>
   function applyDarkMode() {
@@ -73,8 +73,16 @@ const { envId = 'https://comment.frc.cc/', region = '' } = Astro.props;
     patchTwikooA11y();
   }
 
+  let twikooStarted = false;
+
   async function initTwikoo() {
+    if (twikooStarted) return;
+    twikooStarted = true;
     try {
+      const container = document.getElementById('twikoo');
+      const envId = container?.getAttribute('data-env-id') || 'https://comment.frc.cc/';
+      const region = container?.getAttribute('data-region') || '';
+
       const script = document.createElement('script');
       script.src = 'https://s4.zstatic.net/npm/twikoo@1.7.7/dist/twikoo.min.js';
       await new Promise((resolve, reject) => {
@@ -84,7 +92,8 @@ const { envId = 'https://comment.frc.cc/', region = '' } = Astro.props;
       });
       
       window.twikoo.init({
-        envId: 'https://comment.frc.cc/',
+        envId: envId,
+        region: region,
         el: '#twikoo',
         lang: 'zh-CN',
         onCommentLoaded: () => {
@@ -94,11 +103,29 @@ const { envId = 'https://comment.frc.cc/', region = '' } = Astro.props;
       });
       watchTwikooRender();
     } catch (error) {
+      twikooStarted = false;
       console.error('Twikoo 初始化失败:', error);
     }
   }
 
-  initTwikoo();
+  function lazyInitTwikoo() {
+    const container = document.getElementById('twikoo');
+    if (!container) return;
+    if (!('IntersectionObserver' in window)) {
+      initTwikoo();
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        initTwikoo();
+      }
+    }, { rootMargin: '400px 0px' });
+    observer.observe(container);
+  }
+
+  applyDarkMode();
+  lazyInitTwikoo();
   watchThemeChange();
 </script>
 

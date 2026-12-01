@@ -1,42 +1,153 @@
 /* =====================================================
-   Sintu Theme - Main Stylesheet (精简版)
-   Updated: 2026-04-14
+   Sintu Theme - Main Stylesheet
    ===================================================== */
 
 /* -----------------------------------------------------
    CSS Variables (Light & Dark)
    ----------------------------------------------------- */
 :root {
+  color-scheme: light dark;
   --bg-color: #fff;
   --text-color: #444;
   --text-muted: #999;
   --text-secondary: #666;
   --card-bg: #f8f8f8;
   --link-color: #3354AA;
+  --link-hover-color: #444;
+  --link-hover-accent: #3354AA;
   --heading-color: #4d4d4d;
   --border-color: #eee;
+  --border-input: #ccc;
   --border-light: #efefef;
+  --table-border-color: #e5e5e5;
+  --input-bg: #fff;
   --header-bg: #f9f9f9;
   --code-color: #3354AA;
   --blockquote-border: #F3F3F0;
+  --post-content-color: #444;
+  --archive-link-color: #444;
+  --archive-link-hover: #3354aa;
   --footer-color: #999;
+  --meta-bottom-color: #666;
+  --meta-link-hover: #1a3d8f;
+  --nav-text: #4d4d4d;
+  --nav-text-hover: #000000;
+  --nav-dropdown-bg: #ffffff;
+  --nav-dropdown-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  --nav-dropdown-border: #ececec;
+  --nav-dropdown-hover-bg: #f8f8f8;
+  --nav-dropdown-active-bg: #f3f4f6;
+  --page-bg: #f8f8f8;
+  --page-border: #ddd;
+  --page-color: #333;
+  --page-hover-bg: #e8e8e8;
+  --page-hover-border: #ccc;
+  --page-active-bg: #007bff;
+  --page-active-border: #007bff;
+}
+
+/* 滚动条槽位固定 + 根元素背景：避免页面切换时滚动条变化导致 Header 左右跳动 */
+html {
+  scrollbar-gutter: stable;
+  background-color: var(--bg-color);
 }
 
 html[data-theme="dark"] {
+  color-scheme: dark;
   --bg-color: #252525;
   --text-color: #e0e0e0;
   --text-muted: #999;
   --text-secondary: #aaa;
   --card-bg: #2a2a2a;
   --link-color: #6b9eff;
+  --link-hover-color: #9bbcff;
+  --link-hover-accent: #5a8bff;
   --heading-color: #e0e0e0;
   --border-color: #3a3a3a;
+  --border-input: #555;
   --border-light: #3a3a3a;
+  --table-border-color: #3a3a3a;
+  --input-bg: #2a2a2a;
   --header-bg: #1a1a1a;
   --code-color: #6b9eff;
   --blockquote-border: #3a3a3a;
+  --post-content-color: #c0c0c0;
+  --archive-link-color: #999;
+  --archive-link-hover: #bbb;
   --footer-color: #888;
+  --meta-bottom-color: #999;
+  --meta-link-hover: #7aa5ff;
+  --nav-text: #e0e0e0;
+  --nav-text-hover: #ffffff;
+  --nav-dropdown-bg: #1a1a1a;
+  --nav-dropdown-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  --nav-dropdown-border: #3a3a3a;
+  --nav-dropdown-hover-bg: #2a2a2a;
+  --nav-dropdown-active-bg: #262626;
+  --page-bg: #303030;
+  --page-border: #3d3d3d;
+  --page-color: #999;
+  --page-hover-bg: #434343;
+  --page-hover-border: #3a3a3a;
+  --page-active-bg: #505050;
+  --page-active-border: #4e4e4e;
 }
+
+/* JS 未执行时（html 无 data-theme 属性）跟随系统暗色兜底 */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    color-scheme: dark;
+    --bg-color: #252525;
+    --text-color: #e0e0e0;
+    --text-muted: #999;
+    --text-secondary: #aaa;
+    --card-bg: #2a2a2a;
+    --link-color: #6b9eff;
+    --link-hover-color: #9bbcff;
+    --link-hover-accent: #5a8bff;
+    --heading-color: #e0e0e0;
+    --border-color: #3a3a3a;
+    --border-input: #555;
+    --border-light: #3a3a3a;
+    --table-border-color: #3a3a3a;
+    --input-bg: #2a2a2a;
+    --header-bg: #1a1a1a;
+    --code-color: #6b9eff;
+    --blockquote-border: #3a3a3a;
+    --post-content-color: #c0c0c0;
+    --archive-link-color: #999;
+    --archive-link-hover: #bbb;
+    --footer-color: #888;
+    --meta-bottom-color: #999;
+    --meta-link-hover: #7aa5ff;
+    --nav-text: #e0e0e0;
+    --nav-text-hover: #ffffff;
+    --nav-dropdown-bg: #1a1a1a;
+    --nav-dropdown-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    --nav-dropdown-border: #3a3a3a;
+    --nav-dropdown-hover-bg: #2a2a2a;
+    --nav-dropdown-active-bg: #262626;
+    --page-bg: #303030;
+    --page-border: #3d3d3d;
+    --page-color: #999;
+    --page-hover-bg: #434343;
+    --page-hover-border: #3a3a3a;
+    --page-active-bg: #505050;
+    --page-active-border: #4e4e4e;
+  }
+
+  html:not([data-theme]) .logo-image {
+    filter: brightness(0) invert(1);
+    opacity: 0.88;
+  }
+}
+
+/* 暗黑模式下 Logo 颜色与正文一致 */
+html[data-theme="dark"] .logo-image {
+  filter: brightness(0) invert(1);
+  opacity: 0.88;
+}
+
 /* -----------------------------------------------------
    Base Styles
    ----------------------------------------------------- */
@@ -49,9 +160,12 @@ body {
   color: var(--text-color);
   font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "Noto Sans CJK Regular", sans-serif;
   font-size: 100%;
-  transition: background-color 0.3s ease, color 0.3s ease;
   margin: 0;
   padding: 0;
+}
+
+body.menu-open {
+  overflow: hidden;
 }
 
 a {
@@ -60,7 +174,7 @@ a {
 }
 
 a:hover, a:active {
-  color: var(--text-color);
+  color: var(--link-hover-color);
 }
 
 /* 作者链接颜色与"作者"文字一致 */
@@ -76,7 +190,7 @@ pre, code {
 }
 
 code {
-  color: var(--link-color);
+  color: var(--code-color);
 }
 
 pre {
@@ -100,7 +214,9 @@ blockquote {
 
 input[type="text"], input[type="email"], input[type="url"], input[type="password"], textarea {
   padding: 5px;
+  background-color: var(--input-bg);
   border: 1px solid var(--border-color);
+  color: var(--text-color);
   width: 100%;
   border-radius: 2px;
   box-sizing: border-box;
@@ -117,15 +233,13 @@ textarea {
   position: fixed;
   padding-top: 10px;
   padding-bottom: 10px;
-  z-index: 2;
+  z-index: 1000;
   top: 0;
   left: 0;
   width: 100%;
   height: 60px;
   background-color: var(--header-bg);
   border-bottom: 1px solid var(--border-light);
-  transform: translateZ(0);
-  will-change: transform;
   transition: transform 0.3s ease;
 }
 
@@ -207,6 +321,7 @@ textarea {
 
 .post-content {
   margin-top: 0.2em;
+  color: var(--post-content-color);
   font-size: 1.05em;
   line-height: 2.2em;
   letter-spacing: 0.02em;
@@ -242,6 +357,7 @@ textarea {
 .post-content img,
 .post-content video {
   max-width: 100%;
+  height: auto;
   padding-top: 10px;
 }
 
@@ -256,8 +372,6 @@ textarea {
 .index-image {
   margin-top: 0;
 }
-
-/* 缩略图尺寸由 HomeLayout.astro 内联样式控制 */
 
 @media (max-width: 799px) {
   .index-image {
@@ -276,7 +390,7 @@ textarea {
   padding: 3em 0;
   line-height: 1.5;
   text-align: center;
-  color: var(--text-muted);
+  color: var(--footer-color);
   clear: both;
 }
 
@@ -294,7 +408,7 @@ textarea {
 
 #footer .social-link {
   display: inline-block;
-  color: var(--text-muted);
+  color: var(--footer-color);
   transition: color 0.2s ease;
 }
 
@@ -309,109 +423,6 @@ textarea {
 
 .footer-link:hover {
   text-decoration: underline;
-}
-
-/* -----------------------------------------------------
-   Dark Mode Styles
-   ----------------------------------------------------- */
-[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-html[data-theme="dark"] body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
-}
-
-/* 暗黑模式下 Logo 颜色与正文一致 */
-html[data-theme="dark"] .logo-image {
-  filter: brightness(0) invert(1);
-  opacity: 0.88;
-}
-
-html[data-theme="dark"] a {
-  color: #6b9eff;
-}
-
-html[data-theme="dark"] a:hover,
-html[data-theme="dark"] a:active {
-  color: #9bbcff;
-}
-
-html[data-theme="dark"] pre,
-html[data-theme="dark"] code {
-  background: none;
-}
-
-html[data-theme="dark"] code {
-  color: #6b9eff;
-}
-
-html[data-theme="dark"] pre code {
-  color: var(--text-color);
-}
-
-html[data-theme="dark"] blockquote {
-  border-left-color: #3a3a3a;
-}
-
-html[data-theme="dark"] input[type="text"],
-html[data-theme="dark"] input[type="email"],
-html[data-theme="dark"] input[type="url"],
-html[data-theme="dark"] input[type="password"],
-html[data-theme="dark"] textarea {
-  background-color: var(--card-bg);
-  border-color: var(--border-color);
-  color: var(--text-color);
-}
-
-html[data-theme="dark"] .cd-auto-hide-header {
-  background-color: var(--header-bg);
-  border-bottom-color: var(--border-color);
-}
-
-html[data-theme="dark"] .post {
-  border-bottom-color: var(--border-color);
-}
-
-html[data-theme="dark"] .post-title a {
-  color: var(--text-color);
-}
-
-html[data-theme="dark"] .post-meta {
-  color: var(--text-muted);
-}
-
-html[data-theme="dark"] .post-meta a {
-  color: var(--text-muted);
-}
-
-html[data-theme="dark"] .post-meta li {
-  border-left-color: #3a3a3a;
-}
-
-html[data-theme="dark"] .post-content {
-  color: #c0c0c0;
-}
-
-html[data-theme="dark"] #footer {
-  color: var(--footer-color);
-}
-
-html[data-theme="dark"] #footer .footer-link {
-  color: var(--footer-color);
-}
-
-html[data-theme="dark"] #footer .social-link {
-  color: var(--footer-color);
-}
-
-html[data-theme="dark"] #footer .social-link:hover {
-  color: #6b9eff;
-}
-
-html[data-theme="dark"] .post-content hr {
-  border-color: var(--border-color);
 }
 
 /* -----------------------------------------------------
@@ -521,7 +532,7 @@ html[data-theme="dark"] .post-content hr {
   background-color: var(--card-bg);
   border-radius: 8px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
   border: 1px solid var(--border-color);
 }
 
@@ -601,48 +612,7 @@ html[data-theme="dark"] .post-content hr {
 }
 
 .post-title-small a:hover {
-  color: var(--link-color);
-}
-
-/* 暗黑模式 */
-html[data-theme="dark"] .categories-title,
-html[data-theme="dark"] .tags-title {
-  color: var(--text-color);
-}
-
-html[data-theme="dark"] .category-item,
-html[data-theme="dark"] .tag-item {
-  background-color: var(--card-bg);
-  border-color: var(--border-color);
-}
-
-html[data-theme="dark"] .category-name,
-html[data-theme="dark"] .tag-name {
-  color: var(--text-color);
-}
-
-html[data-theme="dark"] .category-count,
-html[data-theme="dark"] .tag-count {
-  background-color: var(--border-color);
-  color: var(--text-muted);
-}
-
-html[data-theme="dark"] .category-item:hover,
-html[data-theme="dark"] .tag-item:hover {
-  background-color: var(--link-color);
-  border-color: var(--link-color);
-}
-
-html[data-theme="dark"] .post-item {
-  border-bottom-color: var(--border-color);
-}
-
-html[data-theme="dark"] .post-title-small a {
-  color: var(--text-color);
-}
-
-html[data-theme="dark"] .post-title-small a:hover {
-  color: #5a8bff;
+  color: var(--link-hover-accent);
 }
 
 /* 归档页 */
@@ -656,10 +626,6 @@ html[data-theme="dark"] .post-title-small a:hover {
   margin-bottom: 0.5em;
   padding-bottom: 0.3em;
   border-bottom: 1px solid var(--border-color);
-}
-
-html[data-theme="dark"] .archive-year {
-  border-bottom-color: var(--border-color);
 }
 
 .archive-list {
@@ -680,19 +646,11 @@ html[data-theme="dark"] .archive-year {
 }
 
 .archive-list a {
-  color: var(--text-color);
+  color: var(--archive-link-color);
 }
 
 .archive-list a:hover {
-  color: #3354aa;
-}
-
-html[data-theme="dark"] .archive-list a {
-  color: var(--text-muted);
-}
-
-html[data-theme="dark"] .archive-list a:hover {
-  color: #bbb;
+  color: var(--archive-link-hover);
 }
 
 /* 表格样式 */
@@ -706,7 +664,7 @@ html[data-theme="dark"] .archive-list a:hover {
 .post table th,
 .post table td {
   padding: 0.6em 1em;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--table-border-color);
   text-align: left;
 }
 
@@ -723,19 +681,31 @@ html[data-theme="dark"] .archive-list a:hover {
   background: var(--card-bg);
 }
 
-html[data-theme="dark"] .post table th,
-html[data-theme="dark"] .post table td {
-  border-color: var(--border-color);
-}
+/* ---- 原生跨文档 View Transitions：仅桌面端启用（避开 iOS Safari 顶栏快照闪烁与手势返回冲突） ---- */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  @view-transition {
+    navigation: auto;
+  }
 
-html[data-theme="dark"] .post table th {
-  background: var(--card-bg);
-}
+  ::view-transition {
+    background-color: var(--bg-color);
+  }
 
-html[data-theme="dark"] .post table tr:nth-child(even) {
-  background: var(--card-bg);
-}
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.2s;
+  }
 
-html[data-theme="dark"] .post table tr:hover {
-  background: var(--card-bg);
+  .cd-auto-hide-header:not(.is-hidden) {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-group(site-header),
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+
+  ::view-transition-old(site-header) {
+    display: none;
+  }
 }
