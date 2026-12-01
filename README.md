@@ -6,7 +6,7 @@ A simple blog theme, optimized single-column layout for mobile/tablet，original
 
 ## Features 特性
 
-- 🚀 **Powered by Astro 6.x** – Pure MPA static output with zero frontend framework runtime.
+- 🚀 **Powered by Astro 7.x** – Pure MPA static output with zero frontend framework runtime.
 - ⚡ **Zero-JS Smooth Navigation** – Native CSS Cross-Document `@view-transition` (desktop) + `speculationrules` hover prerender + `scrollbar-gutter: stable` for jitter-free page transitions.
 - 🌙 **CSS-Variable Dark Mode** – Unified light/dark/no-JS system fallback variables with synced `<meta name="theme-color">` and zero FOUC.
 - 📱 **Mobile & Accessibility Polish** – 44×44px hamburger tap target, full-width dropdown with backdrop scrim, scroll lock, and ARIA-complete navigation & pagination.
@@ -15,7 +15,7 @@ A simple blog theme, optimized single-column layout for mobile/tablet，original
 
 ---
 
-- 🚀 基于 Astro 6.x，纯静态 MPA 输出，零前端框架运行时
+- 🚀 基于 Astro 7.x，纯静态 MPA 输出，零前端框架运行时
 - ⚡ 零 JS 平滑切页：桌面端原生跨文档 `@view-transition` + `speculationrules` 悬停预渲染 + `scrollbar-gutter: stable` 消除跳动
 - 🌙 纯 CSS 变量暗黑模式：亮/暗/无 JS 兜底统一变量驱动，同步更新 `theme-color` 无闪烁
 - 📱 移动端与无障碍优化：44×44px 汉堡热区、全宽下拉菜单与防穿透遮罩、背景锁滚动及完整 ARIA 属性
